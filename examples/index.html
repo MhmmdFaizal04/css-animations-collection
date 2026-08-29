@@ -3,876 +3,1064 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSS Animations Collection — Live Demo</title>
+  <title>CSS Animations — Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../dist/animations.css" />
   <style>
-    /* ── Reset & Base ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
-      --purple:  #6c63ff;
-      --pink:    #f72585;
-      --cyan:    #4cc9f0;
-      --dark:    #0d0d1a;
-      --dark2:   #12122a;
-      --dark3:   #1a1a35;
-      --card-bg: #16163a;
-      --border:  rgba(108,99,255,0.2);
-      --text:    #e0e0ff;
-      --muted:   #8080aa;
+      --bg:        #0a0a0f;
+      --surface:   #111118;
+      --surface2:  #18181f;
+      --border:    #1f1f2e;
+      --border2:   #2a2a3d;
+      --accent:    #6c63ff;
+      --accent2:   #a78bfa;
+      --pink:      #f472b6;
+      --cyan:      #22d3ee;
+      --text:      #e2e2f0;
+      --text2:     #9090b0;
+      --text3:     #505070;
+      --radius:    12px;
+      --radius-sm: 8px;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: 15px; }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--dark);
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Scrollbar ── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--dark2); }
-    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 100px; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
 
-    /* ── Noise overlay ── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ── Glow bg ── */
-    .bg-glow {
+    /* ─── NAV ─── */
+    header {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(120px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .bg-glow-1 { width: 500px; height: 500px; background: rgba(108,99,255,0.12); top: -100px; left: -100px; }
-    .bg-glow-2 { width: 400px; height: 400px; background: rgba(247,37,133,0.08); bottom: 0; right: -100px; }
-
-    /* ── Nav ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
+      inset: 0 0 auto 0;
       z-index: 100;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 32px;
-      background: rgba(13,13,26,0.85);
-      backdrop-filter: blur(20px);
+      padding: 0 32px;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-logo {
-      font-size: 18px;
-      font-weight: 700;
-      background: linear-gradient(90deg, var(--purple), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .nav-links { display: flex; gap: 8px; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      transition: all 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); background: var(--border); }
-    .nav-star {
+
+    .logo {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 18px;
-      background: var(--purple);
-      color: #fff;
+      gap: 10px;
       text-decoration: none;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s;
     }
-    .nav-star:hover { background: #7b73ff; transform: translateY(-1px); }
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-mark svg { width: 14px; height: 14px; fill: #fff; }
+    .logo-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
 
-    /* ── Hero ── */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text2);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+    nav a:hover { color: var(--text); background: var(--surface2); }
+
+    .btn-github {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 16px;
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      background: var(--surface2);
+      margin-left: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-github:hover { border-color: var(--accent); background: rgba(108,99,255,0.08); }
+    .btn-github svg { width: 16px; height: 16px; fill: var(--text2); }
+
+    /* ─── HERO ─── */
     .hero {
-      position: relative;
-      z-index: 1;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 120px 24px 60px;
+      padding: 120px 24px 80px;
+      position: relative;
     }
-    .hero-badge {
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(108,99,255,0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 16px;
-      background: rgba(108,99,255,0.15);
-      border: 1px solid rgba(108,99,255,0.3);
-      border-radius: 100px;
+      gap: 8px;
       font-size: 12px;
-      color: var(--cyan);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent2);
       margin-bottom: 24px;
-      animation: fadeInDown 0.6s ease forwards;
+      animation: fadeInDown 0.5s ease both;
     }
-    .hero-badge span { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+
     .hero h1 {
-      font-size: clamp(36px, 6vw, 80px);
-      font-weight: 800;
-      line-height: 1.1;
+      font-size: clamp(40px, 6vw, 76px);
+      font-weight: 700;
+      line-height: 1.05;
       letter-spacing: -2px;
+      color: var(--text);
       margin-bottom: 20px;
-      animation: fadeInUp 0.6s 0.1s ease both;
+      animation: fadeInUp 0.5s 0.1s ease both;
     }
+
     .hero h1 span {
-      background: linear-gradient(135deg, var(--purple), var(--pink), var(--cyan));
+      background: linear-gradient(120deg, var(--accent) 0%, var(--pink) 50%, var(--cyan) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+
     .hero p {
-      font-size: 18px;
-      color: var(--muted);
-      max-width: 520px;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text2);
       line-height: 1.7;
+      max-width: 480px;
       margin-bottom: 36px;
-      animation: fadeInUp 0.6s 0.2s ease both;
+      animation: fadeInUp 0.5s 0.15s ease both;
     }
-    .hero-buttons {
+
+    .hero-actions {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-      animation: fadeInUp 0.6s 0.3s ease both;
+      gap: 10px;
+      align-items: center;
+      animation: fadeInUp 0.5s 0.2s ease both;
     }
+
     .btn-primary {
-      padding: 14px 28px;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
+      font-size: 14px;
+      font-weight: 500;
       color: #fff;
+      text-decoration: none;
+      padding: 10px 22px;
+      background: var(--accent);
+      border-radius: var(--radius-sm);
       border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s;
+      transition: opacity 0.15s, transform 0.15s;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108,99,255,0.4); }
-    .btn-secondary {
-      padding: 14px 28px;
-      background: transparent;
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-outline {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text2);
+      text-decoration: none;
+      padding: 10px 22px;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .btn-outline:hover { color: var(--text); border-color: var(--text3); }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      animation: fadeInUp 0.5s 0.3s ease both;
+    }
+    .meta-item { text-align: center; }
+    .meta-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -1px;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s;
     }
-    .btn-secondary:hover { background: var(--border); transform: translateY(-2px); }
-
-    /* ── Stats ── */
-    .stats {
-      display: flex;
-      gap: 40px;
-      margin-top: 60px;
-      animation: fadeInUp 0.6s 0.4s ease both;
-    }
-    .stat { text-align: center; }
-    .stat-value { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--purple), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    /* ── Section ── */
-    section {
-      position: relative;
-      z-index: 1;
-      padding: 80px 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .section-header { text-align: center; margin-bottom: 48px; }
-    .section-tag {
-      display: inline-block;
+    .meta-label {
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 2px;
+      color: var(--text3);
+      margin-top: 2px;
       text-transform: uppercase;
-      color: var(--purple);
-      margin-bottom: 12px;
+      letter-spacing: 0.05em;
     }
-    .section-header h2 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
-    .section-header p  { color: var(--muted); font-size: 16px; }
 
-    /* ── Category Tabs ── */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
+    /* ─── SECTION ─── */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 96px 24px;
+    }
+
+    .section-head {
       margin-bottom: 40px;
     }
-    .tab {
-      padding: 8px 20px;
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    /* ─── FILTER TABS ─── */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      font-size: 12px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      padding: 5px 14px;
       border-radius: 100px;
       border: 1px solid var(--border);
       background: transparent;
-      color: var(--muted);
-      font-size: 13px;
+      color: var(--text2);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.15s;
     }
-    .tab:hover, .tab.active {
-      background: var(--purple);
-      border-color: var(--purple);
+    .filter-btn:hover { border-color: var(--border2); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
 
-    /* ── Animation Grid ── */
+    /* ─── ANIMATION GRID ─── */
     .anim-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
     }
+
     .anim-card {
-      background: var(--card-bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 16px;
+      border-radius: var(--radius);
+      padding: 20px 14px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.2s, background 0.2s;
       user-select: none;
     }
     .anim-card:hover {
-      border-color: var(--purple);
-      transform: translateY(-4px);
+      border-color: var(--border2);
+      background: var(--surface2);
     }
-    .anim-box {
-      width: 60px; height: 60px;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-      border-radius: 14px;
-      margin: 0 auto 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
+    .anim-card:active { transform: scale(0.97); }
+
+    .anim-preview {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--pink) 100%);
+      margin: 0 auto 14px;
     }
-    .anim-name {
-      font-size: 13px;
+
+    .anim-card[data-cat="slide"]    .anim-preview { background: linear-gradient(135deg, var(--accent), var(--cyan)); }
+    .anim-card[data-cat="rotate"]   .anim-preview { background: linear-gradient(135deg, var(--cyan), var(--accent)); }
+    .anim-card[data-cat="scale"]    .anim-preview { background: linear-gradient(135deg, var(--pink), var(--accent)); }
+    .anim-card[data-cat="attention"].anim-preview { background: linear-gradient(135deg, var(--pink), #fb923c); }
+
+    .anim-title {
+      font-size: 12px;
       font-weight: 600;
       color: var(--text);
       margin-bottom: 4px;
     }
-    .anim-class {
-      font-size: 11px;
-      color: var(--muted);
-      font-family: 'Courier New', monospace;
-      background: rgba(108,99,255,0.1);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .anim-card-hint {
+    .anim-cls {
       font-size: 10px;
-      color: var(--purple);
-      margin-top: 8px;
-      opacity: 0;
-      transition: opacity 0.2s;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text3);
     }
-    .anim-card:hover .anim-card-hint { opacity: 1; }
 
-    /* ── Loading Demo Section ── */
-    .loading-grid {
+    /* ─── LOADERS SECTION ─── */
+    .loader-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
     }
-    .loading-card {
-      background: var(--card-bg);
+
+    .loader-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 24px;
+      border-radius: var(--radius);
+      padding: 36px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 20px;
     }
-    .loading-card-label {
-      font-size: 13px;
-      color: var(--muted);
-      font-family: 'Courier New', monospace;
+
+    .loader-name {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text3);
     }
 
-    /* ── Text Demo ── */
-    .text-demo-grid {
-      display: grid;
-      gap: 20px;
+    /* Loader overrides for dark theme */
+    .spinner {
+      width: 32px; height: 32px;
+      border: 2px solid rgba(108,99,255,0.15);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
     }
-    .text-demo-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+    .spinner-dual {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--accent);
+      border-bottom-color: var(--pink);
+      animation: spin 0.9s linear infinite;
     }
-    .text-demo-label { font-size: 12px; color: var(--muted); font-family: monospace; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ── Code Block ── */
-    .code-section {
-      background: var(--dark2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+    .dots-bounce { display: flex; gap: 5px; align-items: center; }
+    .dots-bounce span {
+      display: block; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--accent);
+      animation: dotsBounce 1.2s ease-in-out infinite both;
     }
-    .code-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      background: var(--dark3);
-      border-bottom: 1px solid var(--border);
+    .dots-bounce span:nth-child(1) { animation-delay: -0.32s; }
+    .dots-bounce span:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes dotsBounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
     }
-    .code-dots { display: flex; gap: 6px; }
-    .code-dots span { width: 10px; height: 10px; border-radius: 50%; }
-    .code-dots span:nth-child(1) { background: #ff5f56; }
-    .code-dots span:nth-child(2) { background: #ffbd2e; }
-    .code-dots span:nth-child(3) { background: #27c93f; }
-    .code-title { font-size: 12px; color: var(--muted); }
-    .code-copy {
-      font-size: 12px;
-      color: var(--purple);
-      cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(108,99,255,0.3);
-      background: rgba(108,99,255,0.1);
-      transition: all 0.2s;
-    }
-    .code-copy:hover { background: rgba(108,99,255,0.2); }
-    pre {
-      padding: 20px;
-      overflow-x: auto;
-      font-size: 13px;
-      line-height: 1.7;
-      color: #abb2bf;
-    }
-    .kw  { color: #c678dd; }
-    .sel { color: #e06c75; }
-    .val { color: #98c379; }
-    .cm  { color: #5c6370; font-style: italic; }
-    .prop{ color: #61afef; }
 
-    /* ── Quick Start ── */
-    .quick-start-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+    .dots-pulse { display: flex; gap: 5px; align-items: center; }
+    .dots-pulse span {
+      display: block; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--pink);
+      animation: dotsPulse 1.2s ease-in-out infinite;
     }
-    .qs-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+    .dots-pulse span:nth-child(2) { animation-delay: 0.2s; }
+    .dots-pulse span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dotsPulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
     }
-    .qs-card-header {
-      padding: 16px 20px;
-      background: var(--dark3);
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--purple);
-    }
-    .qs-card pre { font-size: 12px; padding: 16px 20px; }
 
-    /* ── Footer ── */
-    footer {
+    .wave-loader { display: flex; align-items: center; gap: 3px; height: 32px; }
+    .wave-loader span {
+      display: block; width: 4px; height: 14px;
+      background: var(--cyan); border-radius: 4px;
+      animation: waveLoader 0.9s ease-in-out infinite;
+    }
+    .wave-loader span:nth-child(2) { animation-delay: 0.1s; }
+    .wave-loader span:nth-child(3) { animation-delay: 0.2s; }
+    .wave-loader span:nth-child(4) { animation-delay: 0.3s; }
+    .wave-loader span:nth-child(5) { animation-delay: 0.4s; }
+    @keyframes waveLoader {
+      0%, 100% { height: 6px; }
+      50% { height: 26px; }
+    }
+
+    .progress-indeterminate {
+      width: 100%; height: 3px;
+      background: var(--border2); border-radius: 100px; overflow: hidden;
       position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 48px 24px;
-      border-top: 1px solid var(--border);
     }
-    .footer-logo {
-      font-size: 24px;
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--purple), var(--cyan));
+    .progress-indeterminate::after {
+      content: '';
+      position: absolute; top: 0; left: -50%; width: 50%; height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+      border-radius: 100px;
+      animation: progressIndeterminate 1.4s ease-in-out infinite;
+    }
+    @keyframes progressIndeterminate {
+      0% { left: -50%; } 100% { left: 150%; }
+    }
+
+    /* Skeleton */
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .skel {
+      background: linear-gradient(90deg, var(--surface2) 25%, var(--border2) 50%, var(--surface2) 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.5s infinite;
+      border-radius: 5px;
+    }
+    @keyframes skelShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .skel-row { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .skel-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+    .skel-title { height: 11px; width: 60%; margin-bottom: 6px; }
+    .skel-sub { height: 9px; width: 40%; }
+    .skel-thumb { height: 130px; width: 100%; margin-top: 4px; border-radius: 8px; }
+    .skel-line { height: 9px; margin-bottom: 8px; }
+    .skel-line:last-child { width: 70%; }
+
+    /* ─── TEXT SECTION ─── */
+    .text-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .text-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+    .text-card-label {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text3);
+      margin-bottom: 16px;
+    }
+
+    .animate-gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--pink), var(--cyan), var(--accent));
+      background-size: 300%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 12px;
+      animation: gradShift 4s linear infinite;
     }
-    footer p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .footer-links { display: flex; gap: 16px; justify-content: center; }
-    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--purple); }
+    @keyframes gradShift { to { background-position: -300% 0; } }
 
-    /* ── Skeleton Demo ── */
-    .skeleton-demo {
-      background: var(--card-bg);
+    .animate-typewriter-demo {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--accent);
+      width: 0;
+      animation: typing 3s steps(20) infinite, blink 0.7s step-end infinite;
+    }
+    @keyframes typing { 0%, 100% { width: 0; } 40%, 80% { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .animate-neon-demo {
+      color: #fff;
+      text-shadow: 0 0 8px var(--accent), 0 0 20px var(--accent), 0 0 40px var(--accent);
+      animation: neonPulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes neonPulse {
+      from { text-shadow: 0 0 4px var(--accent), 0 0 10px var(--accent); }
+      to { text-shadow: 0 0 10px var(--accent), 0 0 30px var(--accent), 0 0 60px var(--accent2); }
+    }
+
+    .animate-glitch-demo {
+      position: relative;
+      animation: glitch1 3s infinite;
+    }
+    .animate-glitch-demo::before {
+      content: attr(data-text);
+      position: absolute; top: 0; left: 0;
+      color: var(--pink);
+      animation: glitch2 3s infinite;
+      clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+    }
+    .animate-glitch-demo::after {
+      content: attr(data-text);
+      position: absolute; top: 0; left: 0;
+      color: var(--cyan);
+      animation: glitch3 3s infinite;
+      clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%);
+    }
+    @keyframes glitch1 { 0%,94%,100% { transform: none; } 95% { transform: translateX(-2px); } 97% { transform: translateX(2px); } }
+    @keyframes glitch2 { 0%,94%,100% { transform: none; } 95% { transform: translateX(3px); } 97% { transform: translateX(-3px); } }
+    @keyframes glitch3 { 0%,94%,100% { transform: none; } 95% { transform: translateX(-3px); } 97% { transform: translateX(3px); } }
+
+    /* ─── CODE SECTION ─── */
+    .code-block {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 400px;
+      border-radius: var(--radius);
+      overflow: hidden;
     }
-    .skeleton-demo-row { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+    .code-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .code-dots { display: flex; gap: 5px; }
+    .code-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .code-dots span:nth-child(1) { background: #ff5f56; }
+    .code-dots span:nth-child(2) { background: #febc2e; }
+    .code-dots span:nth-child(3) { background: #28c840; }
+    .code-file {
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text3);
+    }
+    .code-copy-btn {
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: var(--text2);
+      padding: 4px 10px;
+      border: 1px solid var(--border2);
+      border-radius: 5px;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .code-copy-btn:hover { color: var(--text); border-color: var(--text3); }
+    pre {
+      padding: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.75;
+      overflow-x: auto;
+      color: #abb2bf;
+    }
+    .t-kw  { color: #c678dd; }
+    .t-sel { color: #e06c75; }
+    .t-val { color: #98c379; }
+    .t-cm  { color: #4a4a6a; font-style: italic; }
+    .t-prop{ color: #61afef; }
+    .t-num { color: #d19a66; }
 
-    /* ── UI Demo ── */
-    .ui-demo-grid {
+    /* ─── QUICK START GRID ─── */
+    .qs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .qs-head {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent2);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ─── DIVIDER ─── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    footer p {
+      font-size: 13px;
+      color: var(--text3);
+      margin-bottom: 20px;
+    }
+    footer p a { color: var(--accent2); text-decoration: none; }
+    footer p a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
       gap: 20px;
     }
-    .ui-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text3);
+      text-decoration: none;
+      transition: color 0.15s;
     }
-    .demo-card {
-      width: 160px; height: 100px;
-      background: linear-gradient(135deg, #1e1e3f, #2d2d5e);
-      border: 1px solid rgba(108,99,255,0.3);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      color: var(--purple);
-      font-weight: 600;
-    }
+    .footer-links a:hover { color: var(--text2); }
   </style>
 </head>
 <body>
 
-  <!-- Background glows -->
-  <div class="bg-glow bg-glow-1"></div>
-  <div class="bg-glow bg-glow-2"></div>
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 14 14"><path d="M7 0L13 4V10L7 14L1 10V4Z"/></svg>
+      </div>
+      <span class="logo-name">CSS Animations</span>
+    </a>
 
-  <!-- Nav -->
-  <nav>
-    <div class="nav-logo">✦ CSS Animations</div>
-    <div class="nav-links">
+    <nav>
       <a href="#animations">Animations</a>
       <a href="#loaders">Loaders</a>
       <a href="#text">Text</a>
       <a href="#quickstart">Quick Start</a>
-    </div>
-    <a href="https://github.com/MhmmdFaizal04/css-animations-collection" class="nav-star" target="_blank">
-      ★ Star on GitHub
+    </nav>
+
+    <a href="https://github.com/MhmmdFaizal04/css-animations-collection" class="btn-github" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      Star on GitHub
     </a>
-  </nav>
+  </header>
 
   <!-- Hero -->
-  <div class="hero">
-    <div class="hero-badge">
-      <span></span> 100+ Pure CSS Animations · No Dependencies
-    </div>
-    <h1>Animate anything<br/><span>beautifully.</span></h1>
-    <p>Copy, paste, and animate. A curated collection of minimal, clean CSS animations — production-ready and free forever.</p>
-    <div class="hero-buttons">
+  <section class="hero">
+    <div class="hero-eyebrow">100+ Pure CSS Animations</div>
+    <h1>Animate<br><span>everything.</span></h1>
+    <p>A production-ready collection of minimal CSS animations. No JavaScript, no dependencies — just copy and paste.</p>
+    <div class="hero-actions">
       <a href="#animations" class="btn-primary">Browse Animations</a>
-      <a href="https://github.com/MhmmdFaizal04/css-animations-collection" class="btn-secondary" target="_blank">View on GitHub</a>
+      <a href="https://github.com/MhmmdFaizal04/css-animations-collection" class="btn-outline" target="_blank">View on GitHub</a>
     </div>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value">100+</div>
-        <div class="stat-label">Animations</div>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="meta-val">100+</div>
+        <div class="meta-label">Animations</div>
       </div>
-      <div class="stat">
-        <div class="stat-value">8</div>
-        <div class="stat-label">Categories</div>
+      <div class="meta-item">
+        <div class="meta-val">8</div>
+        <div class="meta-label">Categories</div>
       </div>
-      <div class="stat">
-        <div class="stat-value">0</div>
-        <div class="stat-label">Dependencies</div>
+      <div class="meta-item">
+        <div class="meta-val">0</div>
+        <div class="meta-label">Dependencies</div>
       </div>
-      <div class="stat">
-        <div class="stat-value">Free</div>
-        <div class="stat-label">MIT License</div>
+      <div class="meta-item">
+        <div class="meta-val">MIT</div>
+        <div class="meta-label">License</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Animation Demo -->
-  <section id="animations">
-    <div class="section-header">
-      <div class="section-tag">✦ Explore</div>
+  <!-- Animations -->
+  <section class="section" id="animations">
+    <div class="section-head">
+      <div class="section-label">Explore</div>
       <h2>All Animations</h2>
-      <p>Click any card to replay the animation</p>
+      <p>Click any card to replay</p>
     </div>
 
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-cat="all">All</button>
-      <button class="tab" data-cat="fade">Fade</button>
-      <button class="tab" data-cat="slide">Slide</button>
-      <button class="tab" data-cat="rotate">Rotate</button>
-      <button class="tab" data-cat="scale">Scale</button>
-      <button class="tab" data-cat="attention">Attention</button>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="fade">Fade</button>
+      <button class="filter-btn" data-cat="slide">Slide</button>
+      <button class="filter-btn" data-cat="rotate">Rotate</button>
+      <button class="filter-btn" data-cat="scale">Scale</button>
+      <button class="filter-btn" data-cat="attention">Attention</button>
     </div>
 
     <div class="anim-grid" id="animGrid">
       <!-- Fade -->
-      <div class="anim-card" data-cat="fade" data-class="animate-fade-in">
-        <div class="anim-box">✦</div>
-        <div class="anim-name">Fade In</div>
-        <div class="anim-class">.animate-fade-in</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="fade" data-anim="animate-fade-in">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Fade In</div>
+        <div class="anim-cls">.animate-fade-in</div>
       </div>
-      <div class="anim-card" data-cat="fade" data-class="animate-fade-in-up">
-        <div class="anim-box">↑</div>
-        <div class="anim-name">Fade In Up</div>
-        <div class="anim-class">.animate-fade-in-up</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="fade" data-anim="animate-fade-in-up">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Fade In Up</div>
+        <div class="anim-cls">.animate-fade-in-up</div>
       </div>
-      <div class="anim-card" data-cat="fade" data-class="animate-fade-in-down">
-        <div class="anim-box">↓</div>
-        <div class="anim-name">Fade In Down</div>
-        <div class="anim-class">.animate-fade-in-down</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="fade" data-anim="animate-fade-in-down">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Fade In Down</div>
+        <div class="anim-cls">.animate-fade-in-down</div>
       </div>
-      <div class="anim-card" data-cat="fade" data-class="animate-fade-in-left">
-        <div class="anim-box">←</div>
-        <div class="anim-name">Fade In Left</div>
-        <div class="anim-class">.animate-fade-in-left</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="fade" data-anim="animate-fade-in-left">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Fade In Left</div>
+        <div class="anim-cls">.animate-fade-in-left</div>
       </div>
-      <div class="anim-card" data-cat="fade" data-class="animate-fade-in-right">
-        <div class="anim-box">→</div>
-        <div class="anim-name">Fade In Right</div>
-        <div class="anim-class">.animate-fade-in-right</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="fade" data-anim="animate-fade-in-right">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Fade In Right</div>
+        <div class="anim-cls">.animate-fade-in-right</div>
       </div>
       <!-- Slide -->
-      <div class="anim-card" data-cat="slide" data-class="animate-slide-in-up">
-        <div class="anim-box">⬆</div>
-        <div class="anim-name">Slide In Up</div>
-        <div class="anim-class">.animate-slide-in-up</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="slide" data-anim="animate-slide-in-up">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Slide In Up</div>
+        <div class="anim-cls">.animate-slide-in-up</div>
       </div>
-      <div class="anim-card" data-cat="slide" data-class="animate-slide-in-down">
-        <div class="anim-box">⬇</div>
-        <div class="anim-name">Slide In Down</div>
-        <div class="anim-class">.animate-slide-in-down</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="slide" data-anim="animate-slide-in-down">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Slide In Down</div>
+        <div class="anim-cls">.animate-slide-in-down</div>
       </div>
-      <div class="anim-card" data-cat="slide" data-class="animate-slide-in-left">
-        <div class="anim-box">⬅</div>
-        <div class="anim-name">Slide In Left</div>
-        <div class="anim-class">.animate-slide-in-left</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="slide" data-anim="animate-slide-in-left">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Slide In Left</div>
+        <div class="anim-cls">.animate-slide-in-left</div>
       </div>
-      <div class="anim-card" data-cat="slide" data-class="animate-slide-in-right">
-        <div class="anim-box">➡</div>
-        <div class="anim-name">Slide In Right</div>
-        <div class="anim-class">.animate-slide-in-right</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="slide" data-anim="animate-slide-in-right">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Slide In Right</div>
+        <div class="anim-cls">.animate-slide-in-right</div>
       </div>
       <!-- Rotate -->
-      <div class="anim-card" data-cat="rotate" data-class="animate-spin">
-        <div class="anim-box">↻</div>
-        <div class="anim-name">Spin</div>
-        <div class="anim-class">.animate-spin</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="rotate" data-anim="animate-spin">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Spin</div>
+        <div class="anim-cls">.animate-spin</div>
       </div>
-      <div class="anim-card" data-cat="rotate" data-class="animate-rotate-in">
-        <div class="anim-box">⟳</div>
-        <div class="anim-name">Rotate In</div>
-        <div class="anim-class">.animate-rotate-in</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="rotate" data-anim="animate-rotate-in">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Rotate In</div>
+        <div class="anim-cls">.animate-rotate-in</div>
       </div>
-      <div class="anim-card" data-cat="rotate" data-class="animate-flip-x">
-        <div class="anim-box">⊡</div>
-        <div class="anim-name">Flip X</div>
-        <div class="anim-class">.animate-flip-x</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="rotate" data-anim="animate-flip-x">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Flip X</div>
+        <div class="anim-cls">.animate-flip-x</div>
       </div>
-      <div class="anim-card" data-cat="rotate" data-class="animate-flip-y">
-        <div class="anim-box">⊟</div>
-        <div class="anim-name">Flip Y</div>
-        <div class="anim-class">.animate-flip-y</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="rotate" data-anim="animate-flip-y">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Flip Y</div>
+        <div class="anim-cls">.animate-flip-y</div>
       </div>
       <!-- Scale -->
-      <div class="anim-card" data-cat="scale" data-class="animate-zoom-in">
-        <div class="anim-box">⊕</div>
-        <div class="anim-name">Zoom In</div>
-        <div class="anim-class">.animate-zoom-in</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="scale" data-anim="animate-zoom-in">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Zoom In</div>
+        <div class="anim-cls">.animate-zoom-in</div>
       </div>
-      <div class="anim-card" data-cat="scale" data-class="animate-bounce-in">
-        <div class="anim-box">◉</div>
-        <div class="anim-name">Bounce In</div>
-        <div class="anim-class">.animate-bounce-in</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="scale" data-anim="animate-bounce-in">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Bounce In</div>
+        <div class="anim-cls">.animate-bounce-in</div>
       </div>
-      <div class="anim-card" data-cat="scale" data-class="animate-zoom-in-up">
-        <div class="anim-box">✦</div>
-        <div class="anim-name">Zoom In Up</div>
-        <div class="anim-class">.animate-zoom-in-up</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="scale" data-anim="animate-zoom-in-up">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Zoom In Up</div>
+        <div class="anim-cls">.animate-zoom-in-up</div>
       </div>
-      <div class="anim-card" data-cat="scale" data-class="animate-elastic-pop">
-        <div class="anim-box">🟣</div>
-        <div class="anim-name">Elastic Pop</div>
-        <div class="anim-class">.animate-elastic-pop</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="scale" data-anim="animate-elastic-pop">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Elastic Pop</div>
+        <div class="anim-cls">.animate-elastic-pop</div>
+      </div>
+      <div class="anim-card" data-cat="scale" data-anim="animate-pulse">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Pulse</div>
+        <div class="anim-cls">.animate-pulse</div>
       </div>
       <!-- Attention -->
-      <div class="anim-card" data-cat="attention" data-class="animate-shake">
-        <div class="anim-box">〰</div>
-        <div class="anim-name">Shake</div>
-        <div class="anim-class">.animate-shake</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="attention" data-anim="animate-shake">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Shake</div>
+        <div class="anim-cls">.animate-shake</div>
       </div>
-      <div class="anim-card" data-cat="attention" data-class="animate-wobble">
-        <div class="anim-box">🌊</div>
-        <div class="anim-name">Wobble</div>
-        <div class="anim-class">.animate-wobble</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="attention" data-anim="animate-wobble">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Wobble</div>
+        <div class="anim-cls">.animate-wobble</div>
       </div>
-      <div class="anim-card" data-cat="attention" data-class="animate-jello">
-        <div class="anim-box">🟡</div>
-        <div class="anim-name">Jello</div>
-        <div class="anim-class">.animate-jello</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="attention" data-anim="animate-jello">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Jello</div>
+        <div class="anim-cls">.animate-jello</div>
       </div>
-      <div class="anim-card" data-cat="attention" data-class="animate-heartbeat">
-        <div class="anim-box">♥</div>
-        <div class="anim-name">Heartbeat</div>
-        <div class="anim-class">.animate-heartbeat</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="attention" data-anim="animate-heartbeat">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Heartbeat</div>
+        <div class="anim-cls">.animate-heartbeat</div>
       </div>
-      <div class="anim-card" data-cat="attention" data-class="animate-rubber-band">
-        <div class="anim-box">🔴</div>
-        <div class="anim-name">Rubber Band</div>
-        <div class="anim-class">.animate-rubber-band</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="attention" data-anim="animate-rubber-band">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Rubber Band</div>
+        <div class="anim-cls">.animate-rubber-band</div>
       </div>
-      <div class="anim-card" data-cat="attention" data-class="animate-tada">
-        <div class="anim-box">🎉</div>
-        <div class="anim-name">Tada</div>
-        <div class="anim-class">.animate-tada</div>
-        <div class="anim-card-hint">Click to replay</div>
+      <div class="anim-card" data-cat="attention" data-anim="animate-tada">
+        <div class="anim-preview"></div>
+        <div class="anim-title">Tada</div>
+        <div class="anim-cls">.animate-tada</div>
       </div>
     </div>
   </section>
 
-  <!-- Loading Demo -->
-  <section id="loaders">
-    <div class="section-header">
-      <div class="section-tag">✦ Loaders</div>
-      <h2>Loading Animations</h2>
-      <p>Ready to drop into any project</p>
+  <hr>
+
+  <!-- Loaders -->
+  <section class="section" id="loaders">
+    <div class="section-head">
+      <div class="section-label">Loaders</div>
+      <h2>Loading States</h2>
+      <p>Drop-in loaders for any interface</p>
     </div>
-    <div class="loading-grid">
-      <div class="loading-card">
+
+    <div class="loader-grid">
+      <div class="loader-card">
         <div class="spinner"></div>
-        <div class="loading-card-label">.spinner</div>
+        <div class="loader-name">.spinner</div>
       </div>
-      <div class="loading-card">
+      <div class="loader-card">
         <div class="spinner-dual"></div>
-        <div class="loading-card-label">.spinner-dual</div>
+        <div class="loader-name">.spinner-dual</div>
       </div>
-      <div class="loading-card">
+      <div class="loader-card">
         <div class="dots-bounce">
           <span></span><span></span><span></span>
         </div>
-        <div class="loading-card-label">.dots-bounce</div>
+        <div class="loader-name">.dots-bounce</div>
       </div>
-      <div class="loading-card">
+      <div class="loader-card">
         <div class="dots-pulse">
           <span></span><span></span><span></span>
         </div>
-        <div class="loading-card-label">.dots-pulse</div>
+        <div class="loader-name">.dots-pulse</div>
       </div>
-      <div class="loading-card" style="width:100%; grid-column: span 2;">
-        <div class="progress-indeterminate" style="width:100%;"></div>
-        <div class="loading-card-label">.progress-indeterminate</div>
-      </div>
-      <div class="loading-card">
+      <div class="loader-card">
         <div class="wave-loader">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="loading-card-label">.wave-loader</div>
+        <div class="loader-name">.wave-loader</div>
       </div>
-      <div class="loading-card">
-        <!-- Skeleton demo -->
-        <div class="skeleton-demo" style="width:100%;">
-          <div class="skeleton-demo-row">
-            <div class="skeleton skeleton-avatar dark"></div>
+      <div class="loader-card" style="grid-column: span 2;">
+        <div class="progress-indeterminate" style="width:100%;"></div>
+        <div class="loader-name">.progress-indeterminate</div>
+      </div>
+      <div class="loader-card" style="grid-column: span 3;">
+        <div class="skeleton-card" style="width:100%;">
+          <div class="skel-row">
+            <div class="skel skel-avatar"></div>
             <div style="flex:1">
-              <div class="skeleton skeleton-text dark" style="width:70%"></div>
-              <div class="skeleton skeleton-text dark" style="width:40%"></div>
+              <div class="skel skel-title"></div>
+              <div class="skel skel-sub"></div>
             </div>
           </div>
-          <div class="skeleton skeleton-thumb dark"></div>
-          <div class="skeleton skeleton-text dark" style="margin-top:12px;"></div>
-          <div class="skeleton skeleton-text dark" style="width:80%"></div>
+          <div class="skel skel-thumb"></div>
+          <div style="margin-top:12px;">
+            <div class="skel skel-line"></div>
+            <div class="skel skel-line"></div>
+          </div>
         </div>
-        <div class="loading-card-label">.skeleton (shimmer)</div>
+        <div class="loader-name">.skeleton (shimmer)</div>
       </div>
     </div>
   </section>
 
-  <!-- Text Demo -->
-  <section id="text">
-    <div class="section-header">
-      <div class="section-tag">✦ Typography</div>
+  <hr>
+
+  <!-- Text -->
+  <section class="section" id="text">
+    <div class="section-head">
+      <div class="section-label">Typography</div>
       <h2>Text Animations</h2>
-      <p>Make your words come alive</p>
+      <p>Animate your words</p>
     </div>
-    <div class="text-demo-grid">
-      <div class="text-demo-card">
-        <div>
-          <div class="text-demo-label" style="margin-bottom:12px;">.animate-gradient-text</div>
-          <h2 class="animate-gradient-text" style="font-size:32px;font-weight:800;">Beautiful Design</h2>
-        </div>
+
+    <div class="text-grid">
+      <div class="text-card">
+        <div class="text-card-label">.animate-gradient-text</div>
+        <p class="animate-gradient-text" style="font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">Beautiful Design</p>
       </div>
-      <div class="text-demo-card">
-        <div>
-          <div class="text-demo-label" style="margin-bottom:12px;">.animate-typewriter</div>
-          <p id="typewriterEl" style="font-size:20px;font-weight:600;" class="animate-typewriter">Hello, World! ✦</p>
-        </div>
+      <div class="text-card">
+        <div class="text-card-label">.animate-typewriter</div>
+        <p class="animate-typewriter-demo" style="font-size: 20px; font-weight: 600;">Hello, World.</p>
       </div>
-      <div class="text-demo-card">
-        <div>
-          <div class="text-demo-label" style="margin-bottom:12px;">.animate-neon</div>
-          <h2 class="animate-neon" style="font-size:28px;font-weight:800;color:#6c63ff;">Neon Glow</h2>
-        </div>
+      <div class="text-card">
+        <div class="text-card-label">.animate-neon</div>
+        <p class="animate-neon-demo" style="font-size: 26px; font-weight: 700; color: var(--accent);">Neon Light</p>
       </div>
-      <div class="text-demo-card">
-        <div>
-          <div class="text-demo-label" style="margin-bottom:12px;">.animate-glitch</div>
-          <h2 class="animate-glitch" data-text="Glitch Effect" style="font-size:28px;font-weight:800;">Glitch Effect</h2>
-        </div>
-      </div>
-      <div class="text-demo-card">
-        <div>
-          <div class="text-demo-label" style="margin-bottom:12px;">.animate-letter-expand</div>
-          <h2 id="letterEl" class="animate-letter-expand" style="font-size:28px;font-weight:800;cursor:pointer;" title="Click to replay">MINIMAL</h2>
-        </div>
+      <div class="text-card">
+        <div class="text-card-label">.animate-glitch</div>
+        <p class="animate-glitch-demo" data-text="GLITCH" style="font-size: 26px; font-weight: 700;">GLITCH</p>
       </div>
     </div>
   </section>
+
+  <hr>
 
   <!-- Quick Start -->
-  <section id="quickstart">
-    <div class="section-header">
-      <div class="section-tag">✦ Quick Start</div>
-      <h2>Get Started in Seconds</h2>
-      <p>Three ways to use the animations</p>
+  <section class="section" id="quickstart">
+    <div class="section-head">
+      <div class="section-label">Get Started</div>
+      <h2>Quick Start</h2>
+      <p>Three ways to use the animations in your project</p>
     </div>
-    <div class="quick-start-grid">
-      <div class="qs-card">
-        <div class="qs-card-header">1 — CDN (Fastest)</div>
-        <pre><code><span class="kw">&lt;link</span> <span class="prop">rel</span>=<span class="val">"stylesheet"</span>
-  <span class="prop">href</span>=<span class="val">"https://cdn.jsdelivr.net/gh/
-MhmmdFaizal04/css-animations-collection
-/dist/animations.css"</span><span class="kw">&gt;</span></code></pre>
-      </div>
-      <div class="qs-card">
-        <div class="qs-card-header">2 — Copy Single Animation</div>
-        <pre><code><span class="cm">/* Copy from /animations/fade/fade-in.css */</span>
-<span class="sel">.animate-fade-in</span> {
-  <span class="prop">animation</span>: <span class="val">fadeIn 0.6s ease forwards</span>;
-}
-<span class="kw">@keyframes</span> <span class="sel">fadeIn</span> {
-  <span class="prop">from</span> { <span class="prop">opacity</span>: <span class="val">0</span>; }
-  <span class="prop">to</span>   { <span class="prop">opacity</span>: <span class="val">1</span>; }
-}</code></pre>
-      </div>
-      <div class="qs-card">
-        <div class="qs-card-header">3 — Use in HTML</div>
-        <pre><code><span class="cm">&lt;!-- Add class to any element --&gt;</span>
-<span class="kw">&lt;div</span> <span class="prop">class</span>=<span class="val">"animate-fade-in-up"</span><span class="kw">&gt;</span>
-  Hello World!
-<span class="kw">&lt;/div&gt;</span>
 
-<span class="cm">&lt;!-- With delay --&gt;</span>
-<span class="kw">&lt;div</span> <span class="prop">class</span>=<span class="val">"animate-fade-in-up delay-300"</span><span class="kw">&gt;</span>
-  Delayed!
-<span class="kw">&lt;/div&gt;</span></code></pre>
+    <div class="qs-grid">
+      <div class="code-block">
+        <div class="code-top">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-file">CDN</span>
+          <button class="code-copy-btn" onclick="copy(this, cdn)">Copy</button>
+        </div>
+        <pre><code><span class="t-cm">&lt;!-- Add to &lt;head&gt; --&gt;</span>
+<span class="t-kw">&lt;link</span> <span class="t-prop">rel</span>=<span class="t-val">"stylesheet"</span>
+  <span class="t-prop">href</span>=<span class="t-val">"https://cdn.jsdelivr.net/gh/
+MhmmdFaizal04/css-animations-collection
+/dist/animations.css"</span><span class="t-kw">&gt;</span></code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-top">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-file">HTML Usage</span>
+          <button class="code-copy-btn" onclick="copy(this, usage)">Copy</button>
+        </div>
+        <pre><code><span class="t-cm">&lt;!-- Add class to any element --&gt;</span>
+<span class="t-kw">&lt;div</span> <span class="t-prop">class</span>=<span class="t-val">"animate-fade-in-up"</span><span class="t-kw">&gt;</span>
+  Hello World
+<span class="t-kw">&lt;/div&gt;</span>
+
+<span class="t-cm">&lt;!-- With delay --&gt;</span>
+<span class="t-kw">&lt;div</span> <span class="t-prop">class</span>=<span class="t-val">"animate-fade-in-up delay-300"</span><span class="t-kw">&gt;</span>
+  Delayed
+<span class="t-kw">&lt;/div&gt;</span></code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-top">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-file">Clone</span>
+          <button class="code-copy-btn" onclick="copy(this, clone)">Copy</button>
+        </div>
+        <pre><code><span class="t-cm"># Clone the repository</span>
+<span class="t-val">git</span> clone https://github.com/
+  MhmmdFaizal04/css-animations-collection
+
+<span class="t-cm"># Use a single animation</span>
+<span class="t-cm"># Copy from /animations/fade/fade-in.css</span>
+<span class="t-cm"># into your own stylesheet</span></code></pre>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <div class="footer-logo">✦ CSS Animations Collection</div>
-    <p>Made with love by <a href="https://github.com/MhmmdFaizal04" style="color:var(--purple)">MhmmdFaizal04</a> · MIT License</p>
+    <div class="footer-logo">CSS Animations Collection</div>
+    <p>Made by <a href="https://github.com/MhmmdFaizal04" target="_blank">MhmmdFaizal04</a> &mdash; MIT License</p>
     <div class="footer-links">
-      <a href="https://github.com/MhmmdFaizal04/css-animations-collection">GitHub</a>
-      <a href="https://github.com/MhmmdFaizal04/css-animations-collection/issues">Report Issue</a>
-      <a href="https://github.com/MhmmdFaizal04/css-animations-collection/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="https://github.com/MhmmdFaizal04/css-animations-collection" target="_blank">GitHub</a>
+      <a href="https://github.com/MhmmdFaizal04/css-animations-collection/issues" target="_blank">Issues</a>
+      <a href="https://github.com/MhmmdFaizal04/css-animations-collection/blob/main/README.md" target="_blank">Docs</a>
     </div>
   </footer>
 
   <script>
-    // ── Tab filtering ──
-    const tabs = document.querySelectorAll('.tab');
-    const cards = document.querySelectorAll('.anim-card');
+    const cdn   = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MhmmdFaizal04/css-animations-collection/dist/animations.css">`;
+    const usage = `<div class="animate-fade-in-up">Hello World</div>\n<div class="animate-fade-in-up delay-300">Delayed</div>`;
+    const clone = `git clone https://github.com/MhmmdFaizal04/css-animations-collection`;
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const cat = tab.dataset.cat;
-        cards.forEach(card => {
-          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    function copy(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = 'Copy', 1800);
+      });
+    }
+
+    // Filter tabs
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.anim-card').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
         });
       });
     });
 
-    // ── Replay animation on click ──
-    cards.forEach(card => {
+    // Replay on click
+    document.querySelectorAll('.anim-card').forEach(card => {
       card.addEventListener('click', () => {
-        const box = card.querySelector('.anim-box');
-        const cls = card.dataset.class;
+        const box = card.querySelector('.anim-preview');
+        const cls = card.dataset.anim;
         box.classList.remove(cls);
-        void box.offsetWidth; // force reflow
+        void box.offsetWidth;
         box.classList.add(cls);
       });
     });
 
-    // ── Intersection Observer — animate on scroll ──
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-fade-in-up');
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
 
-    document.querySelectorAll('.anim-card, .loading-card, .text-demo-card, .qs-card').forEach(el => {
-      observer.observe(el);
-    });
-
-    // ── Letter expand replay ──
-    document.getElementById('letterEl')?.addEventListener('click', function() {
-      this.classList.remove('animate-letter-expand');
-      void this.offsetWidth;
-      this.classList.add('animate-letter-expand');
+    document.querySelectorAll('.anim-card, .loader-card, .text-card, .code-block').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      io.observe(el);
     });
   </script>
 </body>
