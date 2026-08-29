@@ -1,0 +1,154 @@
+/**
+ * Text Animations
+ * Typewriter, Glitch, Wave, Gradient Text, Letter Spacing
+ * Usage: see comments per animation
+ */
+
+/* ══════════════════════════════════════════
+   TYPEWRITER
+   Usage: wrap text in <span class="animate-typewriter">Your Text</span>
+   The width in steps() should match character count
+   ══════════════════════════════════════════ */
+.animate-typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid currentColor;
+  width: 0;
+  animation:
+    typing 3s steps(30, end) forwards,
+    blink 0.8s step-end infinite;
+}
+@keyframes typing {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes blink {
+  0%, 100% { border-color: currentColor; }
+  50%       { border-color: transparent; }
+}
+
+/* ══════════════════════════════════════════
+   GLITCH
+   Usage: <h1 class="animate-glitch" data-text="Your Text">Your Text</h1>
+   ══════════════════════════════════════════ */
+.animate-glitch {
+  position: relative;
+  animation: glitch 3s infinite;
+}
+.animate-glitch::before,
+.animate-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+.animate-glitch::before {
+  color: #ff00ea;
+  animation: glitch-before 3s infinite;
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+}
+.animate-glitch::after {
+  color: #00d4ff;
+  animation: glitch-after 3s infinite;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+}
+@keyframes glitch {
+  2%, 64%  { transform: translate(0); }
+  4%, 60%  { transform: translate(-2px, 0); }
+  62%      { transform: translate(0, 0) skew(0deg); }
+}
+@keyframes glitch-before {
+  2%  { transform: translate(-2px, 0); }
+  4%  { transform: translate(0, 0); }
+  50% { transform: translate(0, 0); }
+  62% { transform: translate(2px, 0); }
+  64% { transform: translate(0, 0); }
+}
+@keyframes glitch-after {
+  2%  { transform: translate(2px, 0); }
+  4%  { transform: translate(0, 0); }
+  50% { transform: translate(0, 0); }
+  62% { transform: translate(-2px, 0); }
+  64% { transform: translate(0, 0); }
+}
+
+/* ══════════════════════════════════════════
+   WAVE TEXT
+   Usage: wrap each letter in a <span> inside .animate-wave
+   JS snippet: text.split('').map((c,i) => `<span style="animation-delay:${i*0.05}s">${c}</span>`)
+   ══════════════════════════════════════════ */
+.animate-wave span {
+  display: inline-block;
+  animation: waveText 1.2s ease-in-out infinite;
+}
+@keyframes waveText {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ══════════════════════════════════════════
+   GRADIENT TEXT
+   Usage: <h1 class="animate-gradient-text">Your Text</h1>
+   ══════════════════════════════════════════ */
+.animate-gradient-text {
+  background: linear-gradient(90deg, #6c63ff, #f72585, #4cc9f0, #6c63ff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ══════════════════════════════════════════
+   LETTER SPACING EXPAND
+   ══════════════════════════════════════════ */
+.animate-letter-expand {
+  animation: letterExpand 1s ease forwards;
+}
+@keyframes letterExpand {
+  from { letter-spacing: -0.5em; opacity: 0; }
+  to   { letter-spacing: normal; opacity: 1; }
+}
+
+/* ══════════════════════════════════════════
+   BLUR IN
+   ══════════════════════════════════════════ */
+.animate-blur-in {
+  animation: blurIn 0.8s ease forwards;
+}
+@keyframes blurIn {
+  from { filter: blur(12px); opacity: 0; }
+  to   { filter: blur(0px);  opacity: 1; }
+}
+
+/* ══════════════════════════════════════════
+   NEON FLICKER
+   ══════════════════════════════════════════ */
+.animate-neon {
+  color: #fff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #fff,
+    0 0 20px #6c63ff,
+    0 0 40px #6c63ff;
+  animation: neonFlicker 2s infinite alternate;
+}
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 5px #fff,
+      0 0 10px #fff,
+      0 0 20px #6c63ff,
+      0 0 40px #6c63ff;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}

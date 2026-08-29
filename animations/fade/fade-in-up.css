@@ -1,0 +1,40 @@
+/**
+ * Fade In Up
+ * Element fades in while moving upward
+ * Usage: add class "animate-fade-in-up" to any element
+ */
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Distance variants */
+.animate-fade-in-up.distance-sm { animation-name: fadeInUpSm; }
+.animate-fade-in-up.distance-lg { animation-name: fadeInUpLg; }
+
+@keyframes fadeInUpSm {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUpLg {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up.duration-fast   { animation-duration: 0.3s; }
+.animate-fade-in-up.duration-slow   { animation-duration: 1s; }
+.animate-fade-in-up.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-in-up.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-in-up.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.animate-fade-in-up.delay-500 { animation-delay: 0.5s; opacity: 0; }

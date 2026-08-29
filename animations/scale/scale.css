@@ -1,0 +1,81 @@
+/**
+ * Scale Animations — Zoom, Bounce, Pulse
+ * Usage: add the class to any element
+ */
+
+/* ── Zoom In ── */
+.animate-zoom-in {
+  animation: zoomIn 0.5s ease forwards;
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Zoom Out ── */
+.animate-zoom-out {
+  animation: zoomOut 0.5s ease forwards;
+}
+@keyframes zoomOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.5); }
+}
+
+/* ── Zoom In Up ── */
+.animate-zoom-in-up {
+  animation: zoomInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes zoomInUp {
+  from { opacity: 0; transform: scale(0.5) translateY(40px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Bounce ── */
+.animate-bounce {
+  animation: bounce 1s ease infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+  40%       { transform: translateY(-20px); animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06); }
+  70%       { transform: translateY(-10px); animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06); }
+}
+
+/* ── Bounce In ── */
+.animate-bounce-in {
+  animation: bounceIn 0.75s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.3); }
+  50%  { opacity: 1; transform: scale(1.05); }
+  70%  { transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Pulse ── */
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+/* ── Pulse Opacity ── */
+.animate-pulse-opacity {
+  animation: pulseOpacity 2s ease-in-out infinite;
+}
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── Elastic Pop ── */
+.animate-elastic-pop {
+  animation: elasticPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes elasticPop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.15); }
+  80%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}

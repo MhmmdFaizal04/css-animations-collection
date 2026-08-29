@@ -1,0 +1,1035 @@
+﻿/* ============================================================
+   CSS Animations Collection — dist/animations.css
+   Full bundle | All animations in one file
+   https://github.com/MhmmdFaizal04/css-animations-collection
+   ============================================================ */
+
+/**
+ * Fade In
+ * Element fades in from invisible to visible
+ * Usage: add class "animate-fade-in" to any element
+ */
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Duration variants */
+.animate-fade-in.duration-fast   { animation-duration: 0.3s; }
+.animate-fade-in.duration-slow   { animation-duration: 1.2s; }
+.animate-fade-in.duration-slower { animation-duration: 2s; }
+
+/* Delay variants */
+.animate-fade-in.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-in.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-in.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.animate-fade-in.delay-500 { animation-delay: 0.5s; opacity: 0; }
+.animate-fade-in.delay-700 { animation-delay: 0.7s; opacity: 0; }
+.animate-fade-in.delay-1000{ animation-delay: 1s;   opacity: 0; }
+
+
+/**
+ * Fade Out
+ * Element fades out from visible to invisible
+ * Usage: add class "animate-fade-out" to any element
+ */
+
+.animate-fade-out {
+  animation: fadeOut 0.6s ease forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.animate-fade-out.duration-fast   { animation-duration: 0.3s; }
+.animate-fade-out.duration-slow   { animation-duration: 1.2s; }
+.animate-fade-out.delay-100 { animation-delay: 0.1s; }
+.animate-fade-out.delay-300 { animation-delay: 0.3s; }
+.animate-fade-out.delay-500 { animation-delay: 0.5s; }
+
+
+/**
+ * Fade In Up
+ * Element fades in while moving upward
+ * Usage: add class "animate-fade-in-up" to any element
+ */
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Distance variants */
+.animate-fade-in-up.distance-sm { animation-name: fadeInUpSm; }
+.animate-fade-in-up.distance-lg { animation-name: fadeInUpLg; }
+
+@keyframes fadeInUpSm {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUpLg {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up.duration-fast   { animation-duration: 0.3s; }
+.animate-fade-in-up.duration-slow   { animation-duration: 1s; }
+.animate-fade-in-up.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-in-up.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-in-up.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.animate-fade-in-up.delay-500 { animation-delay: 0.5s; opacity: 0; }
+
+
+/**
+ * Fade In Down
+ * Element fades in while moving downward
+ */
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.6s ease forwards;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-down.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-in-down.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-in-down.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.animate-fade-in-down.delay-500 { animation-delay: 0.5s; opacity: 0; }
+
+
+/**
+ * Fade In Left
+ * Element fades in while moving from the left
+ */
+
+.animate-fade-in-left {
+  animation: fadeInLeft 0.6s ease forwards;
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-left.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-in-left.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-in-left.delay-300 { animation-delay: 0.3s; opacity: 0; }
+
+
+/**
+ * Fade In Right
+ * Element fades in while moving from the right
+ */
+
+.animate-fade-in-right {
+  animation: fadeInRight 0.6s ease forwards;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-right.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-in-right.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-in-right.delay-300 { animation-delay: 0.3s; opacity: 0; }
+
+
+/**
+ * Slide Animations
+ * Slide In / Out in all 4 directions
+ * Usage: add class "animate-slide-in-up" etc. to any element
+ */
+
+/* â”€â”€ Slide In Up â”€â”€ */
+.animate-slide-in-up {
+  animation: slideInUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes slideInUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* â”€â”€ Slide In Down â”€â”€ */
+.animate-slide-in-down {
+  animation: slideInDown 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes slideInDown {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+
+/* â”€â”€ Slide In Left â”€â”€ */
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* â”€â”€ Slide In Right â”€â”€ */
+.animate-slide-in-right {
+  animation: slideInRight 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* â”€â”€ Slide Out Up â”€â”€ */
+.animate-slide-out-up {
+  animation: slideOutUp 0.5s ease forwards;
+}
+@keyframes slideOutUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-100%); }
+}
+
+/* â”€â”€ Slide Out Down â”€â”€ */
+.animate-slide-out-down {
+  animation: slideOutDown 0.5s ease forwards;
+}
+@keyframes slideOutDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+/* Shared delay helpers */
+[class*="animate-slide-"].delay-100 { animation-delay: 0.1s; }
+[class*="animate-slide-"].delay-200 { animation-delay: 0.2s; }
+[class*="animate-slide-"].delay-300 { animation-delay: 0.3s; }
+[class*="animate-slide-"].delay-500 { animation-delay: 0.5s; }
+[class*="animate-slide-"].duration-fast { animation-duration: 0.3s; }
+[class*="animate-slide-"].duration-slow { animation-duration: 0.8s; }
+
+
+/**
+ * Rotate & Spin Animations
+ * Usage: add the class to any element
+ */
+
+/* â”€â”€ Spin (infinite) â”€â”€ */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-spin.speed-slow   { animation-duration: 2s; }
+.animate-spin.speed-fast   { animation-duration: 0.5s; }
+.animate-spin.reverse      { animation-direction: reverse; }
+
+/* â”€â”€ Spin Once â”€â”€ */
+.animate-spin-once {
+  animation: spin 0.6s ease forwards;
+}
+
+/* â”€â”€ Rotate In â”€â”€ */
+.animate-rotate-in {
+  animation: rotateIn 0.6s ease forwards;
+}
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-200deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+/* â”€â”€ Rotate In Down Left â”€â”€ */
+.animate-rotate-in-down-left {
+  animation: rotateInDownLeft 0.6s ease forwards;
+  transform-origin: left bottom;
+}
+@keyframes rotateInDownLeft {
+  from {
+    opacity: 0;
+    transform: rotate3d(0, 0, 1, -45deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate3d(0, 0, 1, 0deg);
+  }
+}
+
+/* â”€â”€ Flip Horizontal â”€â”€ */
+.animate-flip-x {
+  animation: flipX 0.8s ease forwards;
+}
+@keyframes flipX {
+  from { transform: perspective(400px) rotateX(90deg); opacity: 0; }
+  40%  { transform: perspective(400px) rotateX(-10deg); }
+  70%  { transform: perspective(400px) rotateX(10deg); }
+  to   { transform: perspective(400px) rotateX(0deg); opacity: 1; }
+}
+
+/* â”€â”€ Flip Vertical â”€â”€ */
+.animate-flip-y {
+  animation: flipY 0.8s ease forwards;
+}
+@keyframes flipY {
+  from { transform: perspective(400px) rotateY(90deg); opacity: 0; }
+  40%  { transform: perspective(400px) rotateY(-10deg); }
+  70%  { transform: perspective(400px) rotateY(10deg); }
+  to   { transform: perspective(400px) rotateY(0deg); opacity: 1; }
+}
+
+
+/**
+ * Scale Animations â€” Zoom, Bounce, Pulse
+ * Usage: add the class to any element
+ */
+
+/* â”€â”€ Zoom In â”€â”€ */
+.animate-zoom-in {
+  animation: zoomIn 0.5s ease forwards;
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* â”€â”€ Zoom Out â”€â”€ */
+.animate-zoom-out {
+  animation: zoomOut 0.5s ease forwards;
+}
+@keyframes zoomOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.5); }
+}
+
+/* â”€â”€ Zoom In Up â”€â”€ */
+.animate-zoom-in-up {
+  animation: zoomInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes zoomInUp {
+  from { opacity: 0; transform: scale(0.5) translateY(40px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* â”€â”€ Bounce â”€â”€ */
+.animate-bounce {
+  animation: bounce 1s ease infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+  40%       { transform: translateY(-20px); animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06); }
+  70%       { transform: translateY(-10px); animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06); }
+}
+
+/* â”€â”€ Bounce In â”€â”€ */
+.animate-bounce-in {
+  animation: bounceIn 0.75s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.3); }
+  50%  { opacity: 1; transform: scale(1.05); }
+  70%  { transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* â”€â”€ Pulse â”€â”€ */
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+/* â”€â”€ Pulse Opacity â”€â”€ */
+.animate-pulse-opacity {
+  animation: pulseOpacity 2s ease-in-out infinite;
+}
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* â”€â”€ Elastic Pop â”€â”€ */
+.animate-elastic-pop {
+  animation: elasticPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes elasticPop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.15); }
+  80%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+
+/**
+ * Attention Seeker Animations
+ * Shake, Wobble, Jello, Heartbeat, Flash, Rubber Band
+ * Usage: add the class to any element
+ */
+
+/* â”€â”€ Shake â”€â”€ */
+.animate-shake {
+  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes shake {
+  10%, 90%  { transform: translateX(-2px); }
+  20%, 80%  { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60%  { transform: translateX(6px); }
+}
+
+/* â”€â”€ Wobble â”€â”€ */
+.animate-wobble {
+  animation: wobble 0.8s ease both;
+  transform-origin: center bottom;
+}
+@keyframes wobble {
+  0%   { transform: translateX(0%); }
+  15%  { transform: translateX(-25%) rotate(-5deg); }
+  30%  { transform: translateX(20%) rotate(3deg); }
+  45%  { transform: translateX(-15%) rotate(-3deg); }
+  60%  { transform: translateX(10%) rotate(2deg); }
+  75%  { transform: translateX(-5%) rotate(-1deg); }
+  100% { transform: translateX(0%); }
+}
+
+/* â”€â”€ Jello â”€â”€ */
+.animate-jello {
+  animation: jello 0.9s both;
+  transform-origin: center;
+}
+@keyframes jello {
+  0%, 11.1%, 100% { transform: none; }
+  22.2% { transform: skewX(-12.5deg) skewY(-12.5deg); }
+  33.3% { transform: skewX(6.25deg) skewY(6.25deg); }
+  44.4% { transform: skewX(-3.125deg) skewY(-3.125deg); }
+  55.5% { transform: skewX(1.5625deg) skewY(1.5625deg); }
+  66.6% { transform: skewX(-0.78125deg) skewY(-0.78125deg); }
+  77.7% { transform: skewX(0.390625deg) skewY(0.390625deg); }
+  88.8% { transform: skewX(-0.1953125deg) skewY(-0.1953125deg); }
+}
+
+/* â”€â”€ Heartbeat â”€â”€ */
+.animate-heartbeat {
+  animation: heartbeat 1.3s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%   { transform: scale(1); }
+  14%  { transform: scale(1.15); }
+  28%  { transform: scale(1); }
+  42%  { transform: scale(1.15); }
+  70%  { transform: scale(1); }
+}
+
+/* â”€â”€ Flash â”€â”€ */
+.animate-flash {
+  animation: flash 1s ease infinite;
+}
+@keyframes flash {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75%      { opacity: 0; }
+}
+
+/* â”€â”€ Rubber Band â”€â”€ */
+.animate-rubber-band {
+  animation: rubberBand 0.8s ease both;
+}
+@keyframes rubberBand {
+  0%   { transform: scaleX(1); }
+  30%  { transform: scaleX(1.25) scaleY(0.75); }
+  40%  { transform: scaleX(0.75) scaleY(1.25); }
+  50%  { transform: scaleX(1.15) scaleY(0.85); }
+  65%  { transform: scaleX(0.95) scaleY(1.05); }
+  75%  { transform: scaleX(1.05) scaleY(0.95); }
+  100% { transform: scaleX(1); }
+}
+
+/* â”€â”€ Swing â”€â”€ */
+.animate-swing {
+  animation: swing 0.8s ease both;
+  transform-origin: top center;
+}
+@keyframes swing {
+  20%  { transform: rotate(15deg); }
+  40%  { transform: rotate(-10deg); }
+  60%  { transform: rotate(5deg); }
+  80%  { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* â”€â”€ Tada â”€â”€ */
+.animate-tada {
+  animation: tada 0.8s ease both;
+}
+@keyframes tada {
+  0%   { transform: scaleX(1); }
+  10%, 20% { transform: scale3d(0.9, 0.9, 0.9) rotate(-3deg); }
+  30%, 50%, 70%, 90% { transform: scale3d(1.1, 1.1, 1.1) rotate(3deg); }
+  40%, 60%, 80%      { transform: scale3d(1.1, 1.1, 1.1) rotate(-3deg); }
+  100% { transform: scaleX(1); }
+}
+
+
+/**
+ * Text Animations
+ * Typewriter, Glitch, Wave, Gradient Text, Letter Spacing
+ * Usage: see comments per animation
+ */
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   TYPEWRITER
+   Usage: wrap text in <span class="animate-typewriter">Your Text</span>
+   The width in steps() should match character count
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid currentColor;
+  width: 0;
+  animation:
+    typing 3s steps(30, end) forwards,
+    blink 0.8s step-end infinite;
+}
+@keyframes typing {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes blink {
+  0%, 100% { border-color: currentColor; }
+  50%       { border-color: transparent; }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   GLITCH
+   Usage: <h1 class="animate-glitch" data-text="Your Text">Your Text</h1>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-glitch {
+  position: relative;
+  animation: glitch 3s infinite;
+}
+.animate-glitch::before,
+.animate-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+.animate-glitch::before {
+  color: #ff00ea;
+  animation: glitch-before 3s infinite;
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+}
+.animate-glitch::after {
+  color: #00d4ff;
+  animation: glitch-after 3s infinite;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+}
+@keyframes glitch {
+  2%, 64%  { transform: translate(0); }
+  4%, 60%  { transform: translate(-2px, 0); }
+  62%      { transform: translate(0, 0) skew(0deg); }
+}
+@keyframes glitch-before {
+  2%  { transform: translate(-2px, 0); }
+  4%  { transform: translate(0, 0); }
+  50% { transform: translate(0, 0); }
+  62% { transform: translate(2px, 0); }
+  64% { transform: translate(0, 0); }
+}
+@keyframes glitch-after {
+  2%  { transform: translate(2px, 0); }
+  4%  { transform: translate(0, 0); }
+  50% { transform: translate(0, 0); }
+  62% { transform: translate(-2px, 0); }
+  64% { transform: translate(0, 0); }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   WAVE TEXT
+   Usage: wrap each letter in a <span> inside .animate-wave
+   JS snippet: text.split('').map((c,i) => `<span style="animation-delay:${i*0.05}s">${c}</span>`)
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-wave span {
+  display: inline-block;
+  animation: waveText 1.2s ease-in-out infinite;
+}
+@keyframes waveText {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   GRADIENT TEXT
+   Usage: <h1 class="animate-gradient-text">Your Text</h1>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-gradient-text {
+  background: linear-gradient(90deg, #6c63ff, #f72585, #4cc9f0, #6c63ff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   LETTER SPACING EXPAND
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-letter-expand {
+  animation: letterExpand 1s ease forwards;
+}
+@keyframes letterExpand {
+  from { letter-spacing: -0.5em; opacity: 0; }
+  to   { letter-spacing: normal; opacity: 1; }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   BLUR IN
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-blur-in {
+  animation: blurIn 0.8s ease forwards;
+}
+@keyframes blurIn {
+  from { filter: blur(12px); opacity: 0; }
+  to   { filter: blur(0px);  opacity: 1; }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   NEON FLICKER
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-neon {
+  color: #fff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #fff,
+    0 0 20px #6c63ff,
+    0 0 40px #6c63ff;
+  animation: neonFlicker 2s infinite alternate;
+}
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 5px #fff,
+      0 0 10px #fff,
+      0 0 20px #6c63ff,
+      0 0 40px #6c63ff;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+
+/**
+ * UI Element Animations
+ * Card Flip, Card Lift, Button Press, Ripple, Skeleton, Modal
+ */
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CARD FLIP 3D
+   HTML:
+   <div class="card-flip">
+     <div class="card-flip__inner">
+       <div class="card-flip__front"> Front </div>
+       <div class="card-flip__back"> Back </div>
+     </div>
+   </div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.card-flip {
+  perspective: 1000px;
+}
+.card-flip__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.card-flip:hover .card-flip__inner {
+  transform: rotateY(180deg);
+}
+.card-flip__front,
+.card-flip__back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: inherit;
+}
+.card-flip__back {
+  transform: rotateY(180deg);
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CARD LIFT ON HOVER
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.card-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-lift-strong:hover {
+  transform: translateY(-16px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   BUTTON PRESS
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.btn-press {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+}
+.btn-press:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   RIPPLE EFFECT
+   HTML: <button class="btn-ripple" onclick="createRipple(event)">Click</button>
+   JS: function createRipple(e){
+         const btn=e.currentTarget,r=document.createElement('span');
+         r.className='ripple'; r.style.left=e.clientX-btn.getBoundingClientRect().left+'px';
+         r.style.top=e.clientY-btn.getBoundingClientRect().top+'px';
+         btn.appendChild(r); setTimeout(()=>r.remove(),600);
+       }
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.btn-ripple .ripple {
+  position: absolute;
+  border-radius: 50%;
+  width: 10px; height: 10px;
+  background: rgba(255,255,255,0.4);
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleEffect 0.6s linear;
+  pointer-events: none;
+}
+@keyframes rippleEffect {
+  to {
+    transform: translate(-50%, -50%) scale(30);
+    opacity: 0;
+  }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SKELETON LOADER
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.skeleton {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f5f5f5 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+.skeleton.dark {
+  background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Skeleton shapes */
+.skeleton-text   { height: 14px; margin-bottom: 8px; }
+.skeleton-title  { height: 24px; width: 60%; margin-bottom: 16px; }
+.skeleton-avatar { width: 48px; height: 48px; border-radius: 50%; }
+.skeleton-thumb  { width: 100%; height: 200px; border-radius: 8px; }
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   MODAL ENTRANCE
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-modal-in {
+  animation: modalIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.8) translateY(-20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-modal-out {
+  animation: modalOut 0.25s ease forwards;
+}
+@keyframes modalOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.9); }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   NOTIFICATION TOAST
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-toast-in {
+  animation: toastIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   DRAWER SIDE PANEL
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.animate-drawer-left {
+  animation: drawerLeft 0.35s ease forwards;
+}
+@keyframes drawerLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+.animate-drawer-right {
+  animation: drawerRight 0.35s ease forwards;
+}
+@keyframes drawerRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+
+/**
+ * Loading Animations
+ * Spinner, Dots, Progress Bar, Wave Loader, Skeleton Screen
+ */
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SPINNER CIRCLE
+   HTML: <div class="spinner"></div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid rgba(108, 99, 255, 0.2);
+  border-top-color: #6c63ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.spinner.sm { width: 20px; height: 20px; border-width: 2px; }
+.spinner.lg { width: 60px; height: 60px; border-width: 4px; }
+.spinner.white { border-color: rgba(255,255,255,0.2); border-top-color: #fff; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   DUAL RING SPINNER
+   HTML: <div class="spinner-dual"></div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.spinner-dual {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #6c63ff;
+  border-bottom-color: #f72585;
+  animation: spin 0.8s linear infinite;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   DOTS BOUNCE
+   HTML: <div class="dots-bounce"><span></span><span></span><span></span></div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.dots-bounce {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.dots-bounce span {
+  display: block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #6c63ff;
+  animation: dotsBounce 1.4s ease-in-out infinite both;
+}
+.dots-bounce span:nth-child(1) { animation-delay: -0.32s; }
+.dots-bounce span:nth-child(2) { animation-delay: -0.16s; }
+.dots-bounce span:nth-child(3) { animation-delay: 0s; }
+
+@keyframes dotsBounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40%            { transform: scale(1); }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   DOTS PULSE
+   HTML: <div class="dots-pulse"><span></span><span></span><span></span></div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.dots-pulse {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.dots-pulse span {
+  display: block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #6c63ff;
+  animation: dotsPulse 1.4s ease-in-out infinite;
+}
+.dots-pulse span:nth-child(1) { animation-delay: 0s; }
+.dots-pulse span:nth-child(2) { animation-delay: 0.2s; }
+.dots-pulse span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotsPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.2); }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   PROGRESS BAR
+   HTML: <div class="progress-bar"><div class="progress-bar__fill" style="width:70%"></div></div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(108,99,255,0.2);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6c63ff, #f72585);
+  border-radius: 100px;
+  transition: width 0.5s ease;
+  animation: progressShimmer 2s infinite;
+  background-size: 200% 100%;
+}
+@keyframes progressShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   INDETERMINATE PROGRESS BAR
+   HTML: <div class="progress-indeterminate"></div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.progress-indeterminate {
+  width: 100%;
+  height: 4px;
+  background: rgba(108,99,255,0.2);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-indeterminate::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #6c63ff, #f72585);
+  border-radius: 100px;
+  animation: progressIndeterminate 1.5s ease-in-out infinite;
+}
+@keyframes progressIndeterminate {
+  0%   { left: -50%; }
+  100% { left: 150%; }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   WAVE LOADER
+   HTML: <div class="wave-loader"><span></span><span></span><span></span><span></span><span></span></div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.wave-loader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+}
+.wave-loader span {
+  display: block;
+  width: 6px;
+  height: 20px;
+  background: #6c63ff;
+  border-radius: 100px;
+  animation: waveLoader 1s ease-in-out infinite;
+}
+.wave-loader span:nth-child(1) { animation-delay: 0s; }
+.wave-loader span:nth-child(2) { animation-delay: 0.1s; }
+.wave-loader span:nth-child(3) { animation-delay: 0.2s; }
+.wave-loader span:nth-child(4) { animation-delay: 0.3s; }
+.wave-loader span:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes waveLoader {
+  0%, 100% { height: 8px; }
+  50%       { height: 32px; }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CIRCULAR PROGRESS
+   HTML: <div class="circle-loader"></div>
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.circle-loader {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background:
+    conic-gradient(#6c63ff 0deg, transparent 0deg);
+  animation: circleProgress 2s linear infinite;
+  mask: radial-gradient(farthest-side, transparent 60%, #000 61%);
+  -webkit-mask: radial-gradient(farthest-side, transparent 60%, #000 61%);
+}
+@keyframes circleProgress {
+  from { background: conic-gradient(#6c63ff 0deg, transparent 0deg); }
+  to   { background: conic-gradient(#6c63ff 360deg, transparent 360deg); }
+}
+
+
+

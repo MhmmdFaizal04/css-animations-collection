@@ -1,0 +1,67 @@
+/**
+ * Slide Animations
+ * Slide In / Out in all 4 directions
+ * Usage: add class "animate-slide-in-up" etc. to any element
+ */
+
+/* ── Slide In Up ── */
+.animate-slide-in-up {
+  animation: slideInUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes slideInUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ── Slide In Down ── */
+.animate-slide-in-down {
+  animation: slideInDown 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes slideInDown {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ── Slide In Left ── */
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── Slide In Right ── */
+.animate-slide-in-right {
+  animation: slideInRight 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── Slide Out Up ── */
+.animate-slide-out-up {
+  animation: slideOutUp 0.5s ease forwards;
+}
+@keyframes slideOutUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-100%); }
+}
+
+/* ── Slide Out Down ── */
+.animate-slide-out-down {
+  animation: slideOutDown 0.5s ease forwards;
+}
+@keyframes slideOutDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+/* Shared delay helpers */
+[class*="animate-slide-"].delay-100 { animation-delay: 0.1s; }
+[class*="animate-slide-"].delay-200 { animation-delay: 0.2s; }
+[class*="animate-slide-"].delay-300 { animation-delay: 0.3s; }
+[class*="animate-slide-"].delay-500 { animation-delay: 0.5s; }
+[class*="animate-slide-"].duration-fast { animation-duration: 0.3s; }
+[class*="animate-slide-"].duration-slow { animation-duration: 0.8s; }
