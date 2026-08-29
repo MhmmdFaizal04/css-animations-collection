@@ -1,0 +1,31 @@
+<svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f72585"/>
+      <stop offset="100%" style="stop-color:#6c63ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="120" fill="#16163a" rx="12"/>
+
+  <!-- Label -->
+  <text x="100" y="18" text-anchor="middle" fill="#8080aa" font-family="Segoe UI, sans-serif" font-size="11">Bounce</text>
+
+  <!-- Shadow (squash effect) -->
+  <ellipse cx="100" cy="100" rx="30" ry="5" fill="rgba(108,99,255,0.3)">
+    <animate attributeName="rx" values="30;20;30" dur="0.8s" repeatCount="indefinite" keyTimes="0;0.4;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+    <animate attributeName="opacity" values="0.4;0.2;0.4" dur="0.8s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Bouncing box -->
+  <rect x="72" y="30" width="56" height="56" rx="14" fill="url(#grad3)">
+    <animate attributeName="y" values="25;65;25" dur="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+  </rect>
+
+  <!-- Text inside -->
+  <text x="100" y="60" text-anchor="middle" fill="white" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold">
+    <animate attributeName="y" values="58;98;58" dur="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+    Bounce
+  </text>
+</svg>

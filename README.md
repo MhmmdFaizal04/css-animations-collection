@@ -32,7 +32,13 @@
 
 | Fade | Slide | Bounce | Shake |
 |:----:|:-----:|:------:|:-----:|
-| ![fade](https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif) | ![slide](https://media.giphy.com/media/26tPoyDhjiJ2g7rEs/giphy.gif) | ![bounce](https://media.giphy.com/media/xUPGcguWZHRC2HyBRS/giphy.gif) | ![shake](https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif) |
+| ![fade](assets/previews/fade.svg) | ![slide](assets/previews/slide.svg) | ![bounce](assets/previews/bounce.svg) | ![shake](assets/previews/shake.svg) |
+
+| Rotate | Zoom | | |
+|:------:|:----:|:-:|:-:|
+| ![rotate](assets/previews/rotate.svg) | ![zoom](assets/previews/zoom.svg) | | |
+
+> ✦ All previews above are **real SVG animations** — no external images
 
 </div>
 
